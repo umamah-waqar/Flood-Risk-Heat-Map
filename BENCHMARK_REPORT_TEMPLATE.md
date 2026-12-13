@@ -17,11 +17,11 @@ Date: ____________________
 
 | Schedule | Chunk | Median (s) | Speedup | Efficiency |
 |---|---:|---:|---:|---:|
-| static | 1 | | | |
+| static | 2 | | | |
 | static | 16 | | | |
-| dynamic | 1 | | | |
+| dynamic | 2 | | | |
 | dynamic | 16 | | | |
-| guided | 1 | | | |
+| guided | 2 | | | |
 | guided | 16 | | | |
 
 ## Active Region

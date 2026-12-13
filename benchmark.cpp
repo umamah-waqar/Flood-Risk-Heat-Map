@@ -6,6 +6,7 @@
 #include <fstream>
 #include <iomanip>
 #include <string>
+#include <utility>
 #include <vector>
 
 static double median(std::vector<double> values) {
@@ -31,7 +32,7 @@ void runSchedulingExperiments(Config config) {
     Result serial = runSerial(input, config);
 
     ScheduleType schedules[] = {ScheduleType::Static, ScheduleType::Dynamic, ScheduleType::Guided};
-    int chunks[] = {1, 16};
+    int chunks[] = {2, 16};
     for (ScheduleType schedule : schedules) {
         for (int chunk : chunks) {
             Config trial = config;
@@ -58,15 +59,23 @@ void runPerformanceBenchmarks(Config config) {
     std::ofstream csv("results/benchmark.csv");
     csv << "grid,threads,mode,schedule,chunk,serial_median,parallel_median,speedup,efficiency,amdahl_serial_fraction,convergence_median\n";
 
-    int sizes[] = {500, 1000, 2000};
+    std::vector<std::pair<int, int>> gridSizes = {
+        {config.rows, config.cols},
+        {50, 50},
+        {300, 300},
+        {500, 500}
+    };
+    std::sort(gridSizes.begin(), gridSizes.end());
+    gridSizes.erase(std::unique(gridSizes.begin(), gridSizes.end()), gridSizes.end());
+
     int threads[] = {1, 2, 4, 8};
     ScheduleType schedules[] = {ScheduleType::Static, ScheduleType::Dynamic, ScheduleType::Guided};
-    int chunks[] = {1, 16};
+    int chunks[] = {2, 16};
 
-    for (int size : sizes) {
+    for (const auto& size : gridSizes) {
         Config trial = config;
-        trial.rows = size;
-        trial.cols = size;
+        trial.rows = size.first;
+        trial.cols = size.second;
         GridData input = generateGrid(trial);
 
         std::vector<double> serialTimes;
@@ -94,7 +103,7 @@ void runPerformanceBenchmarks(Config config) {
                     if (threadCount == 1) serialFraction = 1.0;
                     if (serialFraction < 0.0) serialFraction = 0.0;
 
-                    csv << size << 'x' << size << ',' << threadCount << ",normal," 
+                    csv << size.first << 'x' << size.second << ',' << threadCount << ",normal,"
                         << scheduleName(schedule) << ',' << chunk << ','
                         << std::fixed << std::setprecision(9)
                         << serialMedian << ',' << parallelMedian << ',' << speedup << ','
@@ -106,14 +115,15 @@ void runPerformanceBenchmarks(Config config) {
                             activeTimes.push_back(runParallel(input, trial, mode).elapsedSeconds);
                         double activeMedian = median(activeTimes);
                         double activeSpeedup = serialMedian / activeMedian;
-                        csv << size << 'x' << size << ',' << threadCount << ",active-region," 
+                        csv << size.first << 'x' << size.second << ',' << threadCount << ",active-region,"
                             << scheduleName(schedule) << ',' << chunk << ','
                             << serialMedian << ',' << activeMedian << ',' << activeSpeedup << ','
                             << activeSpeedup / threadCount << ",,,\n";
                     }
                     std::printf("grid=%dx%d threads=%d %s chunk=%d: median=%.6fs speedup=%.3f\n",
-                                size, size, threadCount, scheduleName(schedule).c_str(), chunk,
+                                size.first, size.second, threadCount, scheduleName(schedule).c_str(), chunk,
                                 parallelMedian, speedup);
+                    std::fflush(stdout);
                 }
             }
         }

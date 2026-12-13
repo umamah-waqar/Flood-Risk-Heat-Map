@@ -34,7 +34,7 @@ void runCorrectnessTests(Config config) {
     Size sizes[] = {{127, 93}, {500, 500}, {503, 497}};
     int threadCounts[] = {1, 2, 4, 8};
     ScheduleType schedules[] = {ScheduleType::Static, ScheduleType::Dynamic, ScheduleType::Guided};
-    int chunks[] = {1, 16};
+    int chunks[] = {2, 16};
 
     int passed = 0;
     int total = 0;

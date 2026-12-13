@@ -40,7 +40,7 @@ python plot_results.py
 ## Experiments
 
 1. Run menu option 3 for a serial/parallel comparison.
-2. Run option 4 for static, dynamic, and guided scheduling with chunks 1 and 16.
+2. Run option 4 for static, dynamic, and guided scheduling with chunks 2 and 16.
 3. Run option 5 for three grids, 1/2/4/8 threads, 5 repetitions per configuration, and median results.
 4. Run option 6 for correctness over awkward and regular grids.
 5. Inspect `results/benchmark.csv` and `results/scheduling.csv`.

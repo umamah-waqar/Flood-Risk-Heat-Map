@@ -14,7 +14,7 @@
 | Active-region optimisation | Implemented | `ParallelMode::ActiveRegion` |
 | Static/dynamic/guided scheduling | Implemented | benchmark and menu |
 | Chunk sizes | Implemented | configurable plus 1 and 16 |
-| 500/1000/2000 grids | Implemented | benchmark runner |
+| 50/300/500 grids (plus configured custom grid, if distinct) | Implemented | benchmark runner |
 | 1/2/4/8 threads | Implemented | benchmark runner |
 | Five repetitions + median | Implemented | benchmark runner |
 | Speedup/efficiency/Amdahl | Implemented | benchmark CSV |

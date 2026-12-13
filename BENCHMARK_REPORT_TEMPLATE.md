@@ -1,11 +1,12 @@
 # Benchmark Report
-
-Machine: ____________________
-CPU: ____________________
-Logical cores: ____________________
-OS: ____________________
-Compiler and version: ____________________
-Date: ____________________
+Machine: HP EliteBook 830 G7
+CPU: Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz
+Physical cores: 4
+Logical cores: 8
+RAM: 16.0 GB (15.8 GB usable)
+OS: Windows 11
+Compiler: MinGW-w64 GCC 16.2.0 (x86_64-ucrt-posix-seh)
+Date: December 13, 2026
 
 ## Results Summary
 
